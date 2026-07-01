@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sleep Apnea — A Patient's Guide</title>
+  <meta name="description" content="A calm, plain-language guide to sleep apnea: what it is, the signs, why it matters, how it's diagnosed, and how it's treated." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ─── Header ─────────────────────────────────────────── -->
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="Sleep Apnea — a patient's guide, back to top">
+      <svg class="brand-mark" viewBox="0 0 44 20" aria-hidden="true" focusable="false">
+        <path class="brand-wave" d="M1 10 q2.5 -7 5 0 q2.5 7 5 0" fill="none" />
+        <path class="brand-flat" d="M11 10 h9" fill="none" />
+        <path class="brand-gasp" d="M20 10 q2 -9 4 0 q2.5 -6 5 0 q2.5 7 5 0 q2.5 -6 5 0" fill="none" />
+      </svg>
+      <span class="brand-name">Sleep Apnea<span class="brand-sub">a patient's guide</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#what">What it is</a>
+      <a href="#signs">Signs</a>
+      <a href="#check">Self-check</a>
+      <a href="#diagnosis">Diagnosis</a>
+      <a href="#treatment">Treatment</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ─── Hero ─────────────────────────────────────────── -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <p class="eyebrow">A patient's guide</p>
+        <h1 id="hero-title" class="hero-title">
+          You stop breathing<br />in your sleep.
+          <span class="hero-title-accent">Dozens of times an hour.</span>
+        </h1>
+        <p class="hero-lead">
+          That's sleep apnea — common, usually unnoticed, and linked to serious
+          health problems. The good news: once it's found, it's very treatable.
+          Here's what to know.
+        </p>
+
+        <figure class="monitor" aria-label="An illustration of a breathing trace during sleep: steady breaths, then a pause where breathing stops, then a gasp as it resumes.">
+          <canvas id="wave" class="monitor-canvas"></canvas>
+          <figcaption class="monitor-status" id="monitor-status" aria-hidden="true">
+            <span class="monitor-dot"></span>
+            <span class="monitor-label">breathing</span>
+          </figcaption>
+        </figure>
+
+        <div class="chips" role="list">
+          <span class="chip" role="listitem"><b>≈ 1 in 5</b> adults affected</span>
+          <span class="chip" role="listitem"><b>≈ 80%</b> never diagnosed</span>
+        </div>
+
+        <a class="scroll-cue" href="#what">
+          <span>What's happening</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 v9 M4 8 l4 4 4-4" fill="none"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ─── What it is ───────────────────────────────────── -->
+    <section id="what" class="section" aria-labelledby="what-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">What it is</p>
+          <h2 id="what-title" class="section-title">Breathing that keeps switching off</h2>
+          <p class="section-lead">
+            Sleep apnea means your breathing repeatedly stops and restarts while
+            you sleep. Each pause can last ten seconds or longer and may happen
+            hundreds of times a night. Every time, your blood oxygen dips and your
+            brain briefly wakes you to breathe — so lightly that you almost never
+            remember it.
+          </p>
+        </header>
+
+        <div class="split" data-reveal>
+          <div class="airway">
+            <h3 class="airway-title">A simplified view of the throat</h3>
+            <div class="airway-pair">
+              <figure class="airway-fig">
+                <svg viewBox="0 0 120 140" role="img" aria-label="Airway open: a clear channel lets air flow to the lungs.">
+                  <path class="tissue" d="M8 0 h104 v140 h-104 z" opacity="0" />
+                  <path class="tissue" d="M8 0 C 34 22, 30 44, 40 60 C 48 74, 40 96, 30 140 L 8 140 Z" />
+                  <path class="tissue" d="M112 0 C 86 22, 90 44, 80 60 C 72 74, 80 96, 90 140 L 112 140 Z" />
+                  <path class="lumen lumen-open" d="M52 0 C 46 34, 46 40, 52 60 C 58 80, 58 106, 54 140 L 66 140 C 62 106, 62 80, 68 60 C 74 40, 74 34, 68 0 Z" />
+                  <g class="airflow" aria-hidden="true">
+                    <path d="M60 34 v46" fill="none" />
+                    <path d="M55 74 l5 6 5-6" fill="none" />
+                  </g>
+                </svg>
+                <figcaption><b>Open.</b> Air flows freely to the lungs.</figcaption>
+              </figure>
+              <figure class="airway-fig">
+                <svg viewBox="0 0 120 140" role="img" aria-label="Airway collapsed: relaxed tissue blocks the channel and breathing stops.">
+                  <path class="tissue" d="M8 0 C 40 24, 52 46, 60 66 C 54 82, 40 100, 30 140 L 8 140 Z" />
+                  <path class="tissue" d="M112 0 C 80 24, 68 46, 60 66 C 66 82, 80 100, 90 140 L 112 140 Z" />
+                  <path class="lumen lumen-blocked" d="M56 0 C 52 26, 55 52, 60 64 C 65 52, 68 26, 64 0 Z" />
+                  <path class="lumen lumen-blocked" d="M58 78 C 54 104, 56 120, 60 140 L 62 140 C 66 120, 66 104, 62 78 Z" />
+                  <g class="airflow-blocked" aria-hidden="true">
+                    <path d="M52 66 l16 0 M52 66 l16 0" fill="none" />
+                    <path d="M53 61 l14 10 M67 61 l-14 10" fill="none" />
+                  </g>
+                </svg>
+                <figcaption><b>Collapsed.</b> Relaxed tissue seals the airway. No air moves.</figcaption>
+              </figure>
+            </div>
+            <p class="airway-note">Illustrative, not to scale.</p>
+          </div>
+
+          <div class="types">
+            <h3 class="types-title">Three ways it happens</h3>
+            <ul class="type-list">
+              <li class="type-item">
+                <span class="type-tag">Most common</span>
+                <h4>Obstructive (OSA)</h4>
+                <p>The muscles at the back of the throat relax and the airway
+                  narrows or closes. You strain to breathe against a blockage —
+                  which is what drives the snoring and gasping.</p>
+              </li>
+              <li class="type-item">
+                <span class="type-tag">Less common</span>
+                <h4>Central (CSA)</h4>
+                <p>The airway is open, but the brain briefly stops sending the
+                  signal to breathe. Often linked to heart conditions, stroke,
+                  or certain medicines.</p>
+              </li>
+              <li class="type-item">
+                <span class="type-tag">Mixed</span>
+                <h4>Complex</h4>
+                <p>A combination of both. It sometimes appears once obstructive
+                  apnea is being treated.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Signs ────────────────────────────────────────── -->
+    <section id="signs" class="section" aria-labelledby="signs-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">The signs</p>
+          <h2 id="signs-title" class="section-title">It hides at night and shows up by day</h2>
+          <p class="section-lead">
+            Sleep apnea is easy to miss because the loudest clues happen while
+            you're asleep — a partner usually notices those first. What you feel
+            is the aftermath: a body that never gets real rest.
+          </p>
+        </header>
+
+        <div class="signs-grid" data-reveal>
+          <div class="sign-col sign-col--night">
+            <p class="sign-col-label">While you sleep <span>— what others notice</span></p>
+            <ul class="sign-list">
+              <li>Loud, chronic snoring</li>
+              <li>Gasping, choking, or snorting awake</li>
+              <li>Silent pauses in breathing someone has witnessed</li>
+              <li>Restless, thrashing sleep</li>
+              <li>Waking often to use the bathroom</li>
+            </ul>
+          </div>
+          <div class="sign-col sign-col--day">
+            <p class="sign-col-label">During your day <span>— what you feel</span></p>
+            <ul class="sign-list">
+              <li>Exhausted even after a “full” night</li>
+              <li>Nodding off at your desk, in traffic, on the sofa</li>
+              <li>Morning headaches, dry mouth, or sore throat</li>
+              <li>Trouble focusing, forgetfulness, brain fog</li>
+              <li>Irritability, low mood, or reduced sex drive</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Self-check ───────────────────────────────────── -->
+    <section id="check" class="section" aria-labelledby="check-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">A quick self-check</p>
+          <h2 id="check-title" class="section-title">Could this be you?</h2>
+          <p class="section-lead">
+            Tick anything that sounds familiar. This is a conversation-starter for
+            your doctor — <b>not a diagnosis</b>. Only a sleep study can confirm
+            sleep apnea.
+          </p>
+        </header>
+
+        <form class="checker" data-reveal id="checker">
+          <fieldset class="checker-list">
+            <legend class="visually-hidden">Common signs of sleep apnea</legend>
+            <label class="check"><input type="checkbox" name="sign" /> <span>Someone has heard me snore loudly or stop breathing</span></label>
+            <label class="check"><input type="checkbox" name="sign" /> <span>I often feel tired or sleepy during the day</span></label>
+            <label class="check"><input type="checkbox" name="sign" /> <span>I wake up gasping, or with a dry mouth or headache</span></label>
+            <label class="check"><input type="checkbox" name="sign" /> <span>I have high blood pressure</span></label>
+            <label class="check"><input type="checkbox" name="sign" /> <span>I carry extra weight, or have a larger neck size</span></label>
+            <label class="check"><input type="checkbox" name="sign" /> <span>I'm over 50</span></label>
+            <label class="check"><input type="checkbox" name="sign" /> <span>I have trouble concentrating or feel low without a clear reason</span></label>
+          </fieldset>
+
+          <output class="checker-result" id="checker-result" for="checker" aria-live="polite">
+            <span class="checker-count" id="checker-count">0</span>
+            <span class="checker-total">of 7 signs</span>
+            <p class="checker-message" id="checker-message">
+              Tick the boxes above to see what they might suggest.
+            </p>
+          </output>
+        </form>
+      </div>
+    </section>
+
+    <!-- ─── Why it matters ───────────────────────────────── -->
+    <section id="risks" class="section section--risks" aria-labelledby="risks-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow eyebrow--warn">Why it matters</p>
+          <h2 id="risks-title" class="section-title">Every pause puts the body under strain</h2>
+          <p class="section-lead">
+            Untreated, that nightly cycle repeats for years. Each drop in oxygen
+            and each jolt awake taxes the heart, the blood vessels, and the way
+            the body handles sugar and stress.
+          </p>
+        </header>
+
+        <ol class="cascade" data-reveal aria-label="What one apnea event sets off">
+          <li><span class="cascade-num">1</span> Airway closes — breathing stops</li>
+          <li><span class="cascade-num">2</span> Blood oxygen falls</li>
+          <li><span class="cascade-num">3</span> Brain jolts you awake to breathe</li>
+          <li><span class="cascade-num">4</span> Sleep never deepens — repeat all night</li>
+        </ol>
+
+        <div class="risk-cards" data-reveal>
+          <div class="risk-card"><h3>Heart &amp; circulation</h3><p>High blood pressure, heart disease, irregular heartbeat (atrial fibrillation), heart attack, and stroke.</p></div>
+          <div class="risk-card"><h3>Metabolism</h3><p>Type 2 diabetes and harder-to-control blood sugar and weight.</p></div>
+          <div class="risk-card"><h3>Daily safety</h3><p>Drowsy driving and on-the-job accidents from daytime sleepiness.</p></div>
+          <div class="risk-card"><h3>Mind &amp; mood</h3><p>Memory and focus problems, depression, and strain on relationships.</p></div>
+        </div>
+        <p class="risk-hope" data-reveal>
+          Treatment reverses much of this. People who stick with it often say the
+          bigger surprise is how good they feel awake.
+        </p>
+      </div>
+    </section>
+
+    <!-- ─── Diagnosis ────────────────────────────────────── -->
+    <section id="diagnosis" class="section" aria-labelledby="diagnosis-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">Getting diagnosed</p>
+          <h2 id="diagnosis-title" class="section-title">One night of measuring settles it</h2>
+          <p class="section-lead">
+            Start with your doctor. If sleep apnea seems likely, they'll arrange a
+            <b>sleep study</b> — the only way to confirm it and to see how severe
+            it is.
+          </p>
+        </header>
+
+        <div class="study-grid" data-reveal>
+          <div class="study-card">
+            <h3>Home sleep test</h3>
+            <p>A small kit you wear in your own bed for a night or two. It tracks
+              breathing, airflow, and blood oxygen. Convenient, and common for
+              likely obstructive cases.</p>
+          </div>
+          <div class="study-card">
+            <h3>In-lab sleep study</h3>
+            <p>An overnight stay where sensors record brain waves, heartbeat,
+              oxygen, breathing, and movement in detail. Used for complex or
+              uncertain cases.</p>
+          </div>
+        </div>
+
+        <div class="ahi" data-reveal>
+          <div class="ahi-head">
+            <h3 class="ahi-title">How severity is scored</h3>
+            <p class="ahi-desc">The result is your <b>AHI</b> — the average number of breathing
+              events per hour of sleep.</p>
+          </div>
+          <div class="ahi-scale" role="img" aria-label="AHI severity scale: fewer than 5 events per hour is normal, 5 to 15 is mild, 15 to 30 is moderate, and 30 or more is severe.">
+            <div class="ahi-seg ahi-seg--none"><span class="ahi-band">Normal</span><span class="ahi-range">&lt; 5</span></div>
+            <div class="ahi-seg ahi-seg--mild"><span class="ahi-band">Mild</span><span class="ahi-range">5–15</span></div>
+            <div class="ahi-seg ahi-seg--mod"><span class="ahi-band">Moderate</span><span class="ahi-range">15–30</span></div>
+            <div class="ahi-seg ahi-seg--sev"><span class="ahi-band">Severe</span><span class="ahi-range">30 +</span></div>
+          </div>
+          <p class="ahi-unit">events&nbsp;/&nbsp;hour</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Treatment ────────────────────────────────────── -->
+    <section id="treatment" class="section section--treatment" aria-labelledby="treatment-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow eyebrow--dawn">Treatment</p>
+          <h2 id="treatment-title" class="section-title">There's more than one way to breathe easy</h2>
+          <p class="section-lead">
+            Treatment is matched to the type, the severity, and what you'll
+            actually keep up with. Most people find a combination that works —
+            it often takes a little adjusting at the start.
+          </p>
+        </header>
+
+        <div class="treat-grid" data-reveal>
+          <article class="treat-card treat-card--lead">
+            <h3>CPAP therapy</h3>
+            <p class="treat-role">The standard for moderate to severe cases</p>
+            <p>A quiet bedside machine sends a gentle, steady stream of air through
+              a mask, holding the airway open all night. Modern masks are small and
+              come in many shapes — comfort is worth chasing, because it's what
+              makes the therapy work.</p>
+          </article>
+          <article class="treat-card">
+            <h3>Oral appliance</h3>
+            <p class="treat-role">Mild to moderate, or CPAP not tolerated</p>
+            <p>A custom mouthpiece from a dentist that holds the lower jaw slightly
+              forward to keep the airway open.</p>
+          </article>
+          <article class="treat-card">
+            <h3>Everyday changes</h3>
+            <p class="treat-role">Helps every case</p>
+            <p>Losing excess weight, sleeping on your side, limiting alcohol before
+              bed, and quitting smoking can all reduce events — sometimes a lot.</p>
+          </article>
+          <article class="treat-card">
+            <h3>Procedures &amp; more</h3>
+            <p class="treat-role">Selected cases</p>
+            <p>Surgery, an implanted nerve stimulator, or treating an underlying
+              cause (like heart conditions in central apnea) when other options
+              aren't enough.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Next steps ───────────────────────────────────── -->
+    <section id="next" class="section section--next" aria-labelledby="next-title">
+      <div class="wrap next-wrap">
+        <header class="section-head section-head--center" data-reveal>
+          <p class="eyebrow eyebrow--dawn">What to do next</p>
+          <h2 id="next-title" class="section-title">If a lot of this sounds like you, ask</h2>
+          <p class="section-lead section-lead--center">
+            Book a visit with your doctor if you snore heavily and feel tired
+            through the day — or if someone has seen you stop breathing while you
+            sleep. Sleep apnea is common, it's diagnosable, and it responds well to
+            treatment. Sleeping better changes everything else.
+          </p>
+        </header>
+
+        <aside class="urgent" data-reveal>
+          <h3>Seek care right away if</h3>
+          <p>you or someone with you has chest pain, struggles to breathe while
+            awake, has blue-tinged lips, or can't be woken. Call your local
+            emergency number.</p>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ─── Footer ───────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-note">
+        This guide is general education, not medical advice. It can't diagnose you
+        or replace a conversation with a qualified health professional. Always
+        follow the guidance of your own doctor.
+      </p>
+      <p class="footer-meta">
+        Written in plain language for patients · General figures reflect widely
+        cited estimates and vary by population.
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
